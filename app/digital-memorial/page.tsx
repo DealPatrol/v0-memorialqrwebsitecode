@@ -18,6 +18,7 @@ import {
 } from "@/lib/digital-memorial"
 import { EXAMPLE_MEMORIAL_NAME, EXAMPLE_MEMORIAL_PATH } from "@/lib/example-memorial"
 import { HOSTING_INCLUDED_YEARS } from "@/lib/hosting"
+import { OrderingOptions } from "@/components/ordering-options"
 import { SympathyGiftNav } from "@/components/sympathy-gift-nav"
 import { pageMetadata, publicPages } from "@/lib/seo"
 import { formatUsd } from "@/lib/site"
@@ -94,6 +95,8 @@ export default function DigitalMemorialProductPage() {
             </p>
           </CardContent>
         </Card>
+
+        <OrderingOptions className="mt-10" />
 
         <SympathyGiftNav
           className="mt-10"
