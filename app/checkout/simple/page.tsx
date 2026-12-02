@@ -59,6 +59,10 @@ function CheckoutForm() {
       const response = await fetch("/api/catalog/sellable")
       const payload = (await response.json()) as { products?: SellableRow[] }
       const catalog = new Map((payload.products ?? []).map((product) => [product.id, product]))
+      const requestedProduct = searchParams.get("product")
+      // A product chosen by link wins over an older cart in this browser (for example the concierge
+      // button), so the price shown on the page that was clicked is the price charged.
+      if (requestedProduct) localStorage.removeItem("checkoutItems")
       const storedItems = localStorage.getItem("checkoutItems")
       let items: CartLine[] = []
       let rejected = false

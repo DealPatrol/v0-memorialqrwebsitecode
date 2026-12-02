@@ -10,6 +10,7 @@ import { FeaturedMemorialPreview } from "@/components/featured-memorial-preview"
 import { TrustBadges } from "@/components/trust-badges"
 import { FAQPreview } from "@/components/faq-preview"
 import { RelatedContentLinks } from "@/components/related-content-links"
+import { OrderingOptions } from "@/components/ordering-options"
 import { MemorialGuideSection } from "@/components/memorial-guide-section"
 import { SisterShopNote } from "@/components/sister-shop-note"
 import {
@@ -139,6 +140,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <OrderingOptions className="bg-background px-4 pt-12" />
 
       <section className="bg-background px-4 py-12">
         <nav aria-label="Digital memorial pages" className="mx-auto mb-10 max-w-3xl text-center">
