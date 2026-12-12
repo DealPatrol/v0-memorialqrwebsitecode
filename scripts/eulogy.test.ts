@@ -9,7 +9,7 @@ const base: EulogyInput = {
   relationship: "mother",
   personName: "Mom",
   openingMemory: "Saturday mornings in her kitchen",
-  qualities: "patient - she taught second grade for 31 years\nStubborn: she grew tomatoes every summer",
+  qualities: "patient - she taught second grade for 31 years\nstubborn: she grew tomatoes every summer",
   loved: "her church and a good crossword",
   taught: "that you show up for people",
   goodbye: "Mom, thank you",
@@ -19,7 +19,7 @@ describe("eulogy writer", () => {
   it("writes the parts in order from the speaker's words", () => {
     const { full, minutes, words } = buildEulogy(base)
     assert.match(full, /^My name is Karen Lowery, and Mom was my mother\./)
-    const order = ["When I think of Mom, I think of saturday mornings in her kitchen.", "Mom was patient. She taught second grade for 31 years.", "Mom was stubborn. She grew tomatoes every summer.", "They loved her church", "They taught me that you show up", "Mom, thank you."]
+    const order = ["When I think of Mom, I think of Saturday mornings in her kitchen.", "Mom was patient. She taught second grade for 31 years.", "Mom was stubborn. She grew tomatoes every summer.", "They loved her church", "They taught me that you show up", "Mom, thank you."]
     let last = -1
     for (const piece of order) {
       const at = full.indexOf(piece)
@@ -33,6 +33,12 @@ describe("eulogy writer", () => {
     const empty = buildEulogy({ speakerName: "", relationship: "", personName: "", openingMemory: "", qualities: "", loved: "", taught: "", goodbye: "" })
     assert.equal(empty.full, "I am here to remember [their name].\n\nWhen I think of [their name], I think of [one specific memory].\n\n[their name], thank you. We will miss you.")
     assert.doesNotMatch(empty.full, /\d/)
+  })
+
+  it("keeps the speaker's punctuation and capitals", () => {
+    const { full } = buildEulogy({ ...base, openingMemory: "Sunday dinners with Grandpa Joe!", qualities: "faithful - she read John 3:16 every night - out loud" })
+    assert.match(full, /I think of Sunday dinners with Grandpa Joe\./)
+    assert.match(full, /Mom was faithful\. She read John 3:16 every night - out loud\./)
   })
 
   it("estimates reading time at 130 words a minute", () => {

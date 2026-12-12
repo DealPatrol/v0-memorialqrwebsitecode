@@ -97,12 +97,9 @@ function sentence(value: string) {
   return /[!?]$/.test(body) ? body : `${body}.`
 }
 
-/** Lower-case the first letter so a typed phrase can follow "I think of". Leaves words like "I" and names alone when the second letter is upper-case. */
+/** The speaker's own words for use inside a sentence: trimmed, end punctuation removed, capitalization kept as typed. */
 function phrase(value: string) {
-  const text = clean(value)
-  if (!text) return ""
-  if (/^I\b/.test(text) || /^[A-Z][A-Z]/.test(text)) return text
-  return `${text.charAt(0).toLowerCase()}${text.slice(1)}`
+  return clean(value).replace(/[.!?]+$/, "")
 }
 
 export function wordCount(text: string): number {
@@ -132,9 +129,9 @@ export function buildEulogy(input: EulogyInput): { full: string; short: string; 
   const qualities = input.qualities
     .split(/\n+/)
     .map((line) => {
-      const [quality, ...rest] = line.split(/\s+[-–—:]\s+|:\s*/)
-      const q = clean(quality || "")
-      const story = clean(rest.join(" "))
+      const match = line.match(/^(.*?)(?:\s+[-–—]\s+|:\s+)(.*)$/)
+      const q = clean(match ? match[1] : line)
+      const story = clean(match ? match[2] : "")
       if (!q) return ""
       return story ? `${person} was ${phrase(q)}. ${sentence(story)}` : `${person} was ${phrase(q)}.`
     })
