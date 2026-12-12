@@ -27,6 +27,7 @@ const KEY_PAGE_IDS = [
   "sympathyGifts",
   "christmasMemorialIdeas",
   "obituaryTemplate",
+  "eulogyTemplate",
   "funeralHomes",
   "petMemorials",
   "petDigitalMemorialQr",

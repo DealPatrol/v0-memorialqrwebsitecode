@@ -11,6 +11,7 @@ export const metadata = pageMetadata(publicPages.guides)
 
 const also = [
   { href: "/obituary-template", label: "Obituary template and free obituary writer" },
+  { href: "/eulogy-template", label: "Eulogy template and free eulogy writer" },
   { href: "/christmas-memorial-ideas", label: "Christmas memorial ideas for the first Christmas" },
   { href: "/human-memorials", label: "A digital memorial for a loved one" },
   { href: "/pet-memorials", label: "A pet memorial page" },
