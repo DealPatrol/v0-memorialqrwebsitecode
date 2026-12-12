@@ -155,6 +155,11 @@ export default function ObituaryTemplatePage() {
             <h2 className="text-xl font-semibold text-foreground">Related</h2>
             <ul className="list-disc space-y-1 pl-6">
               <li>
+                <Link className="underline" href="/eulogy-template">
+                  Eulogy template and free eulogy writer
+                </Link>
+              </li>
+              <li>
                 <Link className="underline" href="/funeral-program-qr-code">
                   A QR code for the funeral program
                 </Link>

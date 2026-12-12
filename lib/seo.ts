@@ -18,6 +18,7 @@ import {
 import { graveQrPages } from "@/lib/grave-qr-pages"
 import { longTailPages } from "@/lib/long-tail"
 import { christmasMemorial } from "@/lib/christmas-memorial"
+import { eulogyPage } from "@/lib/eulogy"
 import { obituaryPage } from "@/lib/obituary"
 import { SITE_NAME, SITE_URL } from "@/lib/site"
 import { sympathyGiftPages } from "@/lib/sympathy-gift-pages"
@@ -475,6 +476,16 @@ export const publicPages = {
     index: true,
     inSitemap: true,
   },
+  eulogyTemplate: {
+    path: eulogyPage.path,
+    title: eulogyPage.title,
+    description: eulogyPage.description,
+    file: "app/eulogy-template/page.tsx",
+    changeFrequency: "monthly",
+    priority: 0.8,
+    index: true,
+    inSitemap: true,
+  },
   guides: {
     path: "/guides",
     title: "Memorial QR Guides | MemorialsQR",
@@ -889,6 +900,7 @@ export const PAGES_WITH_OWN_SOCIAL_IMAGE = new Set<string>([
   "/memorial-qr-for-a-spouse",
   "/memorial-qr-for-grandparents",
   "/obituary-template",
+  "/eulogy-template",
   "/online-memorial-with-qr-code",
   "/personalized-memorial-gift",
   "/pet-digital-memorial-qr",
